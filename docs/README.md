@@ -9,7 +9,7 @@ Projeto Integrador da disciplina de Desenvolvimento Web II — FATEC Porto Ferre
 
 
 ## Link da Aplicação Publicada
-- Deploy: `https://SEU-APP.onrender.com`
+- Deploy: `https://dw2-eventos-vinicius-sodre.onrender.com/`
 
 ## Execução Local
 ```bat
