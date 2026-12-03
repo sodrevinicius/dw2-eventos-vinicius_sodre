@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block titulo %}Agenda de Eventos Acadêmicos{% endblock %}
+
+{% block conteudo %}
+<section class="cabecalho-pagina">
+    <h1>Eventos Acadêmicos</h1>
+    <div class="barra-busca">
+        <input type="text" id="busca-evento" placeholder="Filtrar eventos em tempo real (Fetch API)...">
+    </div>
+</section>
+
+<section id="lista-eventos" class="grid-eventos" data-perfil="{{ session.get('usuario_perfil', '') }}">
+    {% for e in eventos %}
+        <article class="card">
+            <div class="card-topo">
+                <h2>{{ e.titulo }}</h2>
+                <span class="tag-vagas">{{ e.vagas }} vagas</span>
+            </div>
+            <p class="descricao">{{ e.descricao or 'Sem descrição informada.' }}</p>
+            <p class="meta"><strong>Data:</strong> {{ e.data_evento }} às {{ e.horario }}</p>
+            <p class="meta"><strong>Local:</strong> {{ e.local }}</p>
+
+            {% if session.get('usuario_perfil') == 'organizador' %}
+                <div class="acoes">
+                    <a href="{{ url_for('evento.editar', evento_id=e.id) }}" class="btn-secundario">Editar</a>
+                    <form method="post" action="{{ url_for('evento.excluir', evento_id=e.id) }}" onsubmit="return confirm('Deseja excluir este evento?');">
+                        <button type="submit" class="btn-perigo">Excluir</button>
+                    </form>
+                </div>
+            {% endif %}
+        </article>
+    {% else %}
+        <p>Nenhum evento cadastrado no momento.</p>
+    {% endfor %}
+</section>
+
+<section class="bloco-externo">
+    <div class="cabecalho-externo">
+        <h2>Feriados Nacionais (Integração BrasilAPI)</h2>
+        <button id="btn-carregar-feriados" class="btn-secundario">Carregar Feriados 2026</button>
+    </div>
+    <p id="status-feriados" class="meta"></p>
+    <ul id="lista-feriados" class="lista-feriados"></ul>
+</section>
+{% endblock %}

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block titulo %}Gestão de Eventos Acadêmicos{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container nav-content">
+            <a href="{{ url_for('evento.index') }}" class="brand">FATEC Eventos</a>
+            <nav>
+                <a href="{{ url_for('evento.index') }}">Agenda</a>
+                {% if session.get('usuario_perfil') == 'organizador' %}
+                    <a href="{{ url_for('evento.novo') }}" class="btn-primario">+ Novo Evento</a>
+                {% endif %}
+                {% if session.get('usuario_id') %}
+                    <span class="badge">{{ session.get('usuario_nome') }} ({{ session.get('usuario_perfil') }})</span>
+                    <a href="{{ url_for('auth.logout') }}">Sair</a>
+                {% else %}
+                    <a href="{{ url_for('auth.login') }}">Entrar</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        {% with mensagens = get_flashed_messages(with_categories=true) %}
+            {% if mensagens %}
+                {% for categoria, texto in mensagens %}
+                    <div class="alerta alerta-{{ categoria }}">{{ texto }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block conteudo %}{% endblock %}
+    </main>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
